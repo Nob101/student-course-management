@@ -49,7 +49,7 @@ set /a counter+=1
 :: Abbruch nach 12 Versuchen (90 Sekunden)
 if %counter% gtr 18 (
     echo [ERROR] Docker Engine konnte nicht zeitnah gestartet werden.
-    echo [INFO] Aendere 'gtr 12' zu 'gtr 24' im Skript fuer 120s Wartezeit.
+    echo [INFO] Aendere 'gtr 18' zu 'gtr 24' im Skript fuer 120s Wartezeit.
     pause
     exit /b
 )
@@ -59,7 +59,7 @@ timeout /t 5 >nul
 
 docker info >nul 2>&1
 if %errorlevel% neq 0 (
-    echo . (Versuch %counter%/6 - Warte...)
+    echo . (Versuch %counter%/18 - Warte...)
     goto wait_loop
 )
 
@@ -68,7 +68,7 @@ echo [SUCCESS] Docker Engine ist bereit!
 ::  Docker Compose Bereich (Layer-Cache)
 :docker_ready
 echo [INFO] Build and run Container...
-docker compose up --build -d
+docker compose up -d
 
 :: Kurze Pause für den Start der Dienste (Express/DB)
 timeout /t 5 >nul
